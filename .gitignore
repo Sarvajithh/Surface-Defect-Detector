@@ -1,0 +1,23 @@
+# Data & checkpoints
+data/NEU-CLS/
+models/*.pth
+outputs/*.json
+outputs/plots/*.png
+outputs/gradcam/*.png
+
+# Keep folder structure
+!models/.gitkeep
+!outputs/plots/.gitkeep
+!outputs/gradcam/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
