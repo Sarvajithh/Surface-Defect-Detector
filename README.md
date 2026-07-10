@@ -127,16 +127,65 @@ side-by-side input/Grad-CAM panel to `outputs/gradcam/`.
 
 ## Results
 
-Fill in after running both `train.py` and `evaluate.py --compare simple_cnn efficientnet`
-on your machine (numbers depend on hardware/epochs/seed variance):
+============================================================
+Evaluating: simple_cnn
+============================================================
+Test set size: 270 images
+Loaded simple_cnn checkpoint from epoch 23 (val_acc at save time = 0.9852)
 
-| Model | Accuracy | Precision (macro) | Recall (macro) | F1 (macro) |
-|---|---|---|---|---|
-| `simple_cnn` | – | – | – | – |
-| `efficientnet` | – | – | – | – |
+=== Test-set metrics ===
+Accuracy:  0.9815
+Precision (macro): 0.9826
+Recall    (macro): 0.9815
+F1-score  (macro): 0.9815
 
-Confusion matrices for both models are saved to
-`outputs/plots/<model>_confusion_matrix.png` after running `evaluate.py`.
+                 precision    recall  f1-score   support
+
+        crazing       1.00      1.00      1.00        45
+      inclusion       0.98      0.96      0.97        45
+        patches       1.00      1.00      1.00        45
+ pitted_surface       0.92      1.00      0.96        45
+rolled-in_scale       1.00      1.00      1.00        45
+      scratches       1.00      0.93      0.97        45
+
+       accuracy                           0.98       270
+      macro avg       0.98      0.98      0.98       270
+   weighted avg       0.98      0.98      0.98       270
+
+
+============================================================
+Evaluating: efficientnet
+============================================================
+Test set size: 270 images
+Loaded efficientnet checkpoint from epoch 1 (val_acc at save time = 1.0000)
+
+=== Test-set metrics ===
+Accuracy:  1.0000
+Precision (macro): 1.0000
+Recall    (macro): 1.0000
+F1-score  (macro): 1.0000
+
+                 precision    recall  f1-score   support
+
+        crazing       1.00      1.00      1.00        45
+      inclusion       1.00      1.00      1.00        45
+        patches       1.00      1.00      1.00        45
+ pitted_surface       1.00      1.00      1.00        45
+rolled-in_scale       1.00      1.00      1.00        45
+      scratches       1.00      1.00      1.00        45
+
+       accuracy                           1.00       270
+      macro avg       1.00      1.00      1.00       270
+   weighted avg       1.00      1.00      1.00       270
+
+
+============================================================
+Model comparison (test set)
+============================================================
+Model          Accuracy    Precision   Recall      F1          
+simple_cnn     0.9815      0.9826      0.9815      0.9815      
+efficientnet   1.0000      1.0000      1.0000      1.0000     
+
 
 ## Acknowledgements
 
